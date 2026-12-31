@@ -1,6 +1,9 @@
 # Contributing
 
-- One branch and one pull request per change: `feature/…`, `fix/…`, `docs/…`.
+- `dev` is the working branch. Start every change from it and merge every change
+  into it.
+- One branch per change: `feature/…`, `fix/…`, `docs/…`. Keep branches after they are
+  merged.
 - Commit messages in the imperative: "Add body map".
 - A new exercise or safety question needs a link to an official health source and
   text in Arabic, French and English.
