@@ -1,16 +1,50 @@
+<div align="center">
+
+<img src="docs/images/hero.jpg" alt="Rayahni in English, Arabic and French: body map, exercise session and progress" width="100%">
+
 # Rayahni · ريّحني
 
-A mobile app for Android and iOS that helps people with everyday body pain.
-Tap where it hurts, answer a few safety questions, and get a gentle four-week
-exercise program that adapts after every session.
+**Tap where it hurts. Get a gentle exercise program that adapts to you.**
 
-- **Safety first.** Warning signs lead to a doctor, never to exercises.
-- **Every exercise cites its source.** NHS and AAOS patient guidance.
-- **Private.** No account and no server. Health data stays on the phone.
-- **Three languages.** Arabic, French and English.
+[![CI](https://github.com/HediSmiri/rayahni/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/HediSmiri/rayahni/actions/workflows/ci.yml)
+![Flutter 3.50](https://img.shields.io/badge/Flutter-3.50-2F7F79)
+![Android and iOS](https://img.shields.io/badge/Android%20%C2%B7%20iOS-2F7F79)
+![Arabic, French, English](https://img.shields.io/badge/العربية%20%C2%B7%20Français%20%C2%B7%20English-C9502F)
 
-Rayahni is not a medical device. It does not diagnose or treat, and its content
-has not been reviewed by a health professional.
+</div>
+
+Rayahni helps people with everyday body pain. It asks where the pain is, checks
+that exercise is safe, then builds a four-week program of short daily sessions.
+
+## How it works
+
+| 1. Tap where it hurts | 2. Pass the safety check | 3. Get today's session |
+| :---: | :---: | :---: |
+| <img src="docs/images/en-body-map.png" alt="Body map with neck and shoulders selected" width="240"> | <img src="docs/images/en-safety.png" alt="Safety question about chest pain" width="240"> | <img src="docs/images/en-today.png" alt="Today's list of five exercises" width="240"> |
+| One area or several, front and back. | Warning signs lead to a doctor, never to exercises. | Chosen for your areas and your health. |
+
+| 4. Follow along | 5. Know why | 6. See your progress |
+| :---: | :---: | :---: |
+| <img src="docs/images/en-session.png" alt="Exercise with drawing and timer" width="240"> | <img src="docs/images/en-why.png" alt="Reason for an exercise, with its source" width="240"> | <img src="docs/images/en-progress.png" alt="Pain over time for neck and shoulder" width="240"> |
+| Drawings, a timer and a voice guide. | Every exercise explains itself and links its source. | The program adapts after every session. |
+
+<sub>Real screens, filled with sample data.</sub>
+
+## Features
+
+- **35 exercises** for nine areas, from NHS and AAOS patient guidance.
+- **A "This hurts me" button** that stops an exercise and never offers it again.
+- **A three-minute gentle session** for hard days.
+- **Reminders** on the days and at the time you choose.
+- **Private.** No account and no server. Health data stays encrypted on the phone.
+
+## Status
+
+A trial version is being tested on Android. The app is not in the stores yet.
+
+> [!IMPORTANT]
+> Rayahni is not a medical device. It does not diagnose or treat, and its content
+> has not been reviewed by a health professional.
 
 ## Getting started
 
@@ -18,17 +52,13 @@ Requires Flutter 3.50.4 or later (stable).
 
 ```sh
 flutter pub get
-python3 tool/fetch_repdb.py   # exercise drawings, see below
+python3 tool/fetch_repdb.py   # exercise drawings, see Credits
 flutter run
 ```
 
-Checks run on every pull request:
-
-```sh
-dart format lib test
-flutter analyze
-flutter test
-```
+Before merging, run `dart format lib test`, `flutter analyze` and `flutter test`.
+After changing a screen, refresh the six screenshots above with
+`flutter test tool/screenshots_test.dart`.
 
 ## Documentation
 
