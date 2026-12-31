@@ -50,3 +50,15 @@ app.*.map.json
 # RepDB drawings: free to use in the app, not to republish as files.
 # Fetch them with tool/fetch_repdb.py.
 /assets/ex/*_[0-9].webp
+/assets/ex/thumb/cat_cow.webp
+/assets/ex/thumb/childs_pose.webp
+/assets/ex/thumb/knee_to_chest.webp
+/assets/ex/thumb/bird_dog.webp
+/assets/ex/thumb/bridge.webp
+/assets/ex/thumb/sphinx.webp
+/assets/ex/thumb/press_up.webp
+/assets/ex/thumb/clamshell.webp
+/assets/ex/thumb/hip_abduction.webp
+/assets/ex/thumb/hip_adduction.webp
+/assets/ex/thumb/hip_flexor.webp
+/assets/ex/thumb/single_leg.webp

@@ -1,3 +1,9 @@
+#!/usr/bin/env python3
+"""Draw our own exercise animations.
+
+Usage: draw_exercises.py OUTPUT_FOLDER [NAME ...]
+Without names it draws them all. Needs Pillow.
+"""
 import math,sys,os
 from PIL import Image,ImageDraw
 S=2;N=480;K=1.2   # logical canvas 400
@@ -296,6 +302,8 @@ def main():
         for t,ms in seq:
             g=D(); f(g,t); fr.append(g.im.resize((N,N),Image.LANCZOS)); du.append(ms)
         fr[0].save(f'{OUT}/{n}.webp',save_all=True,append_images=fr[1:],duration=du,loop=0,quality=80,method=4)
+        os.makedirs(f'{OUT}/thumb',exist_ok=True)
+        fr[11].resize((168,168),Image.LANCZOS).save(f'{OUT}/thumb/{n}.webp',quality=85)
         prev.append((n,fr[0] if not two else fr[seq.index((-1,900))],fr[11]))
     C=6; w=200
     P=Image.new('RGB',(C*2*w//1,((len(prev)+C-1)//C)*(w+16)),'white');q=ImageDraw.Draw(P)

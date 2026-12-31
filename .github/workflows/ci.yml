@@ -1,9 +1,7 @@
 name: CI
 
-on:
-  pull_request:
-  push:
-    branches: [main]
+# Runs on every branch, so a pull request shows the checks of its last commit.
+on: push
 
 permissions:
   contents: read

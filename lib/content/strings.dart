@@ -2,15 +2,37 @@ import 'tr.dart';
 
 /// Every text of the interface.
 abstract final class S {
+  /// "7 minutes", with the Arabic forms for 1, 2 and 3 to 10.
+  static Tr minutesOf(int n) =>
+      Tr(_ar(n, 'دقيقة', 'دقيقتان', 'دقائق'), '$n min', '$n min');
+
+  static Tr secondsOf(int n) =>
+      Tr(_ar(n, 'ثانية', 'ثانيتان', 'ثوانٍ'), '$n s', '$n s');
+
+  static Tr repsOf(int n) => Tr(
+    _ar(n, 'مرة', 'مرتان', 'مرات'),
+    n == 1 ? '1 répétition' : '$n répétitions',
+    n == 1 ? '1 rep' : '$n reps',
+  );
+
+  static Tr setsOf(int n) => Tr(
+    _ar(n, 'مجموعة', 'مجموعتان', 'مجموعات'),
+    n == 1 ? '1 série' : '$n séries',
+    n == 1 ? '1 set' : '$n sets',
+  );
+
+  static String _ar(int n, String one, String two, String few) => switch (n) {
+    1 => '$one واحدة',
+    2 => two,
+    >= 3 && <= 10 => '$n $few',
+    _ => '$n $one',
+  };
+
   static const appName = Tr('ريّحني', 'Rayahni', 'Rayahni');
   static const next = Tr('التالي', 'Suivant', 'Next');
   static const back = Tr('رجوع', 'Retour', 'Back');
   static const cancel = Tr('إلغاء', 'Annuler', 'Cancel');
-  static const yes = Tr('نعم', 'Oui', 'Yes');
-  static const no = Tr('لا', 'Non', 'No');
   static const done = Tr('تم', 'Terminé', 'Done');
-  static const minutes = Tr('دقيقة', 'min', 'min');
-  static const seconds = Tr('ثانية', 's', 's');
   static const source = Tr('المصدر', 'Source', 'Source');
   static const language = Tr('اللغة', 'Langue', 'Language');
   static const welcomeTitle = Tr(
@@ -58,7 +80,7 @@ abstract final class S {
   static const backView = Tr('الخلف', 'Dos', 'Back');
   static const painTitle = Tr(
     'ما شدة الألم الآن؟',
-    'Quelle est la douleur en ce moment ?',
+    'Votre douleur actuelle',
     'How strong is the pain now?',
   );
   static const painHint = Tr(
@@ -373,7 +395,6 @@ abstract final class S {
     'Prochaine séance',
     'Next session',
   );
-  static const exercisesCount = Tr('تمارين', 'exercices', 'exercises');
   static const startSession = Tr(
     'ابدأ الجلسة',
     'Commencer la séance',
@@ -392,8 +413,6 @@ abstract final class S {
   static const getReady = Tr('استعد', 'Préparez-vous', 'Get ready');
   static const otherSide = Tr('بدّل الجهة', 'Changez de côté', 'Switch sides');
   static const eachSide = Tr('لكل جهة', 'de chaque côté', 'each side');
-  static const reps = Tr('تكرار', 'répétitions', 'reps');
-  static const sets = Tr('مجموعات', 'séries', 'sets');
   static const hold = Tr('اثبت', 'Tenez', 'Hold for');
   static const whyThis = Tr(
     'لماذا هذا التمرين؟',
