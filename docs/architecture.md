@@ -17,4 +17,6 @@ One Flutter codebase for Android and iOS. There is no backend.
   which makes safety rules testable. It never invents exercises.
 - **Data stays on the device.** Profile and history are health data, so they are
   encrypted at rest and never sent anywhere.
+- **Reminders are local.** Up to four weeks are planned at a time, and planned again
+  whenever the app opens or a session ends, within the iOS limit of 64.
 - **Images are bundled** so sessions work offline.
