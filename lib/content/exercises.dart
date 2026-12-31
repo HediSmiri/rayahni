@@ -59,6 +59,8 @@ class Exercise {
   final Set<Area> stresses;
   final Set<Tag> tags;
 
+  String get thumbnail => 'assets/ex/thumb/$id.webp';
+
   List<String> get images => frames == 0
       ? ['assets/ex/$id.webp']
       : [for (var i = 0; i < frames; i++) 'assets/ex/${id}_$i.webp'];

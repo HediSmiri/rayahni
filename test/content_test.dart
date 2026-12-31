@@ -28,6 +28,7 @@ void main() {
   test('our own drawings are in the project', () {
     for (final e in exercises.where((e) => e.frames == 0)) {
       expect(File(e.images.single).existsSync(), isTrue, reason: e.id);
+      expect(File(e.thumbnail).existsSync(), isTrue, reason: e.id);
     }
   });
 

@@ -45,6 +45,11 @@ def main():
                 image = Image.open(io.BytesIO(tar.extractfile(member).read()))
                 image = image.convert("RGB").resize((480, 480), Image.LANCZOS)
                 image.save(OUT / target, quality=85)
+                # The last picture shows the exercise at its fullest.
+                key, _, number = target.removesuffix(".webp").rpartition("_")
+                if int(number) == len(IMAGES[key]) - 1:
+                    thumb = image.resize((168, 168), Image.LANCZOS)
+                    thumb.save(OUT / "thumb" / f"{key}.webp", quality=85)
     if wanted:
         raise SystemExit(f"Missing in RepDB: {sorted(wanted)}")
     print("RepDB drawings ready in", OUT)

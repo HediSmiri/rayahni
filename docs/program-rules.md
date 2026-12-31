@@ -4,7 +4,9 @@ Implemented in `lib/engine/engine.dart`, covered by `test/engine_test.dart`.
 
 ## Before a program
 
-1. Any "yes" to a safety question means no exercises, only where to get help.
+1. Any "yes" to a safety question means no exercises, only where to get help. For
+   "see a doctor first" questions, someone whose doctor already agreed to gentle
+   exercise can go on. There is no way past an urgent or emergency sign.
 2. Head, chest and abdomen are referral only.
 3. Heart disease, osteoporosis, recent surgery, pregnancy, cancer or an
    uncontrolled illness need a doctor's agreement first.
